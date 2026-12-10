@@ -1,0 +1,251 @@
+# Companies you want to watch directly through their public ATS job boards.
+# These are official, keyless JSON endpoints that the companies' own careers pages use,
+# so this is the most reliable and ToS-friendly source you have.
+#
+# How to find a board token: open the company's careers page and look at where job links point.
+#   boards.greenhouse.io/<token>  or  job-boards.greenhouse.io/<token>  -> greenhouse
+#   jobs.lever.co/<token>                                              -> lever
+#   jobs.ashbyhq.com/<token>   (casing matters)                        -> ashby
+#   jobs.eu.lever.co/<token>                                           -> lever_eu
+#   job-boards.eu.greenhouse.io/<token>                                -> greenhouse_eu
+#
+# Start with 20-50 EU companies known to sponsor visas in your field. Add them as you find them.
+# The entries below are format examples only: confirm each token on the real careers page.
+
+boards:
+  # Researched 2026-12-01. Every token below was tested against the live public API and had
+  # EU cloud/security/platform roles that day. Sponsorship evidence is noted per company; the
+  # visa-analyst agent still checks each posting, so "check" entries cost a little triage but
+  # cannot reach your shortlist without evidence.
+  # Not added (on purpose): GitLab, Canonical, Supabase - fully remote, no visa sponsorship.
+
+  # --- Strong evidence of sponsorship / relocation -------------------------------------------
+  - ats: greenhouse
+    token: mongodb            # Dublin/Cork. Third-party data: 41 Irish employment permits in 2026.
+    name: MongoDB
+  - ats: greenhouse
+    token: intercom           # Dublin. In-house global mobility team; relocation for overseas hires.
+    name: Intercom
+  - ats: greenhouse
+    token: adyen              # Amsterdam. Reported on the IND recognised-sponsor register.
+    name: Adyen
+  - ats: greenhouse
+    token: bitpanda           # Vienna. Postings offer a relocation package incl. visa services.
+    name: Bitpanda
+  - ats: greenhouse
+    token: n26                # Berlin. Postings mention relocation with visa support.
+    name: N26
+  - ats: greenhouse
+    token: traderepublicbank  # Berlin. Reported EU Blue Card sponsor (security, infra roles).
+    name: Trade Republic
+  - ats: greenhouse
+    token: celonis            # Munich/Madrid. Reported Blue Card sponsor (not for interns).
+    name: Celonis
+
+  # --- Large employers with EU hubs that commonly sponsor: check per posting ------------------
+  - ats: greenhouse
+    token: stripe             # Dublin
+    name: Stripe
+  - ats: greenhouse
+    token: datadog            # Dublin, Madrid, Lisbon, Paris
+    name: Datadog
+  - ats: greenhouse
+    token: okta               # Dublin, Barcelona (incl. Auth0, identity security)
+    name: Okta
+  - ats: greenhouse
+    token: toast              # Dublin infrastructure team
+    name: Toast
+  - ats: lever
+    token: spotify            # Stockholm
+    name: Spotify
+  - ats: greenhouse
+    token: sumup              # Berlin, Barcelona
+    name: SumUp
+  - ats: greenhouse
+    token: solarisbank        # Berlin
+    name: Solaris
+  - ats: greenhouse
+    token: hellofresh         # Berlin
+    name: HelloFresh
+  - ats: ashby
+    token: DeepL              # Munich/Cologne, sovereign cloud SRE
+    name: DeepL
+
+  # --- Strong role match, sponsorship unclear: check per posting ------------------------------
+  - ats: ashby
+    token: clickhouse         # Netherlands; had "Cloud Security Engineer - EMEA"
+    name: ClickHouse
+  # Wiz removed 2026-12-01: its Amsterdam security posting says "This role does not offer visa sponsorship."
+  # - ats: greenhouse
+  #   token: wizinc
+  #   name: Wiz
+  - ats: greenhouse
+    token: elastic            # Security consulting architect roles; remote by country. Uses External Secrets Operator.
+    name: Elastic
+  - ats: greenhouse
+    token: grafanalabs        # Remote by country; UK licensed sponsor, EU unclear. Uses External Secrets Operator.
+    name: Grafana Labs
+  - ats: ashby
+    token: Lovable            # Stockholm; relocation yes, some listings say no visa sponsorship
+    name: Lovable
+  - ats: ashby
+    token: n8n                # Berlin; postings say "We can sponsor visas to Germany" (not other countries)
+    name: n8n
+
+  # --- Added 2026-12-01, second pass ----------------------------------------------------------
+  # Strong evidence of sponsorship / relocation
+  - ats: ashby
+    token: stream             # Amsterdam infra team. Postings: relocation support, visa sponsorship, 30% ruling.
+    name: Stream
+  - ats: greenhouse
+    token: catawiki           # Amsterdam security leads, Lisbon platform. Relocate.me lists visa services.
+    name: Catawiki
+  - ats: greenhouse
+    token: klaviyo            # Dublin. A Dublin reliability role listed visa sponsorship; no matching role today.
+    name: Klaviyo
+
+  # Strong role match, sponsorship: check per posting
+  - ats: greenhouse
+    token: cloudflare         # Lisbon: distributed systems, network services; Munich: forward-deployed eng.
+    name: Cloudflare
+  - ats: greenhouse
+    token: databricks         # Solutions Architect roles in Munich/Zurich, Stockholm, Paris.
+    name: Databricks
+  - ats: greenhouse_eu
+    token: jetbrains          # Infrastructure Security Engineer: Amsterdam, Berlin, Munich, Prague.
+    name: JetBrains           # EU-hosted board; endpoint not yet tested from a live run.
+
+  # --- Added 2026-12-01, third pass (research agent; every token tested live that day) -------
+  # Strong: the company's own postings/careers pages promise relocation and/or visa help
+  - ats: greenhouse
+    token: monzo              # Dublin/Barcelona. visajobs list quotes "We do sponsor visas"; SRE/backend roles.
+    name: Monzo
+  - ats: greenhouse
+    token: trivago            # Düsseldorf. Posting: visa support, relocation package, newcomer loan; Platform/SRE (K8s/GCP).
+    name: trivago
+  - ats: ashby
+    token: supercell          # Helsinki. Posting: "relocation team would be excited to help you"; Senior Security Engineer.
+    name: Supercell
+  - ats: ashby
+    token: preply             # Barcelona. Posting: "attractive relocation package"; Platform Engineer - SRE.
+    name: Preply
+  - ats: ashby
+    token: doctolib           # Berlin. Posting: "Relocation support in case of international mobility"; Senior/Staff SRE.
+    name: Doctolib
+  - ats: smartrecruiters
+    token: DeliveryHero       # Berlin/Barcelona. Relocation hub: full visa sponsorship for permanent hires; Security Engineer II.
+    name: Delivery Hero
+  - ats: greenhouse
+    token: wolt               # Helsinki/Berlin. "Relocate to Finland" programme; platform EM roles today.
+    name: Wolt
+  - ats: ashby
+    token: perk               # Barcelona (ex-TravelPerk). "can help with relocation from anywhere"; Platform Engineer.
+    name: Perk
+  - ats: ashby
+    token: legora             # Stockholm. Global Mobility team, "full support for relocation"; Senior SRE - Platform.
+    name: Legora
+  - ats: greenhouse
+    token: helsing            # Berlin/Munich. Relocation support listed. CAVEAT: defence, many roles need clearance.
+    name: Helsing
+  - ats: lever
+    token: finn               # Munich. "Visa and relocation support for you and your family"; EM - Cloud & Security.
+    name: FINN
+
+  # Medium: relocation lists / company-level evidence; some postings exclude it
+  - ats: ashby
+    token: getyourguide       # Berlin. Uses an immigration/relocation provider; Security GRC, AI Platform.
+    name: GetYourGuide
+  - ats: ashby
+    token: mollie             # Amsterdam/Lisbon. On relocation lists; some Lisbon postings say no visa.
+    name: Mollie
+  - ats: greenhouse
+    token: flowtraders        # Amsterdam. Supports "relocation, visa, work permit"; Data Platform.
+    name: Flow Traders
+  - ats: greenhouse
+    token: smartlyio          # Helsinki/Berlin. On relocation lists; Platform, AI Platform.
+    name: Smartly.io
+  - ats: recruitee
+    token: bunq               # Amsterdam. Sponsorship "can be provided in most cases"; Security Engineer.
+    name: bunq
+  - ats: ashby
+    token: iceye              # Espoo/Berlin/Lisbon. "Relocation to Finland"; DevOps/Platform. CAVEAT: some need clearance.
+    name: ICEYE
+  - ats: greenhouse
+    token: nebius             # Amsterdam/Berlin. Family visa support; immigration team (one source conflicts); many SRE roles.
+    name: Nebius
+  - ats: ashby
+    token: toogoodtogo        # Copenhagen. "may be able to support you with a working visa"; DevOps.
+    name: Too Good To Go
+  - ats: greenhouse
+    token: scout24            # Berlin. On relocation lists; Lead Platform Engineer.
+    name: Scout24
+  - ats: greenhouse
+    token: navvis             # Munich. On relocation lists; Senior Security Engineer.
+    name: NavVis
+  - ats: greenhouse
+    token: simscale           # Munich. On relocation lists; Senior SRE / Infrastructure.
+    name: SimScale
+  - ats: recruitee
+    token: swisscom           # Rotterdam DevOps Center. On relocation lists; Senior DevOps Engineer IAM.
+    name: Swisscom DevOps Center
+  - ats: ashby
+    token: reaktor            # Helsinki. On relocation lists; Platform Engineer (AWS).
+    name: Reaktor
+
+  # Weak: strong role match, no sponsorship evidence yet: the visa agent checks each posting
+  - ats: greenhouse
+    token: imc                # Amsterdam. Case-by-case sponsorship; SRE - Data Platform.
+    name: IMC Trading
+  - ats: greenhouse
+    token: commercetools      # Berlin/Munich/Valencia. Principal Engineer, Product Security.
+    name: commercetools
+  - ats: greenhouse
+    token: flix               # Berlin. Cloud IAM / Identity Engineer.
+    name: Flix
+  - ats: lever
+    token: farfetch           # Porto. Senior Security Engineer, Cloud Network Engineer.
+    name: Farfetch
+  - ats: ashby
+    token: enpal              # Berlin. Staff Platform Engineer.
+    name: Enpal
+  - ats: ashby
+    token: upvest             # Berlin. Senior SRE.
+    name: Upvest
+  - ats: greenhouse
+    token: truecaller         # Stockholm. Staff Security Engineer.
+    name: Truecaller
+  - ats: recruitee
+    token: aikidosecurity     # Ghent. HR posting mentions visa sponsorship questions; SRE, Runtime Security.
+    name: Aikido Security
+  - ats: ashby
+    token: qonto              # Berlin. SRE (Platform); must live in or relocate to DE/FR/IT/ES/RS.
+    name: Qonto
+  - ats: smartrecruiters
+    token: mirantis           # Barcelona/Amsterdam/Berlin. Go/Kubernetes, AI infrastructure.
+    name: Mirantis
+  - ats: greenhouse
+    token: riskified          # Lisbon. Application Security Architect.
+    name: Riskified
+  - ats: ashby
+    token: notion             # Dublin. Security Engineer, Detection and Response.
+    name: Notion
+  - ats: greenhouse
+    token: squarespace        # Dublin. Security Engineer - Incident Response.
+    name: Squarespace
+  - ats: ashby
+    token: paddle             # Portugal/Ireland. Staff Security Engineer.
+    name: Paddle
+  - ats: lever_eu
+    token: tomtom             # Amsterdam (EU Lever endpoint only). Platform Software Engineer.
+    name: TomTom
+  - ats: ashby
+    token: babbel             # Berlin. Infrastructure / DX Engineer - Platform.
+    name: Babbel
+
+  # --- Added 2026-12-01, OSS-adopter research ------------------------------------------------
+  - ats: personio
+    token: payrails           # Berlin. Postings: visa and relocation support for you and family.
+    name: Payrails            # Token from its live careers URL; feed not yet fetched in a live run.
+  - ats: greenhouse
+    token: leaseweb           # Amsterdam managed Kubernetes/cloud. Postings: relocation + agency handles the visa.
+    name: Leaseweb

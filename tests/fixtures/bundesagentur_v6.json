@@ -1,0 +1,89 @@
+{
+ "ergebnisliste": [
+  {
+   "stellenangebotsart": "ARBEIT",
+   "stellenangebotsTitel": "Cloud Engineer (m/w/d)",
+   "quereinstiegGeeignet": false,
+   "arbeitszeitVollzeit": true,
+   "eintrittszeitraum": {
+    "von": "2026-11-13"
+   },
+   "verguetungsangabe": "JAHRESGEHALT",
+   "artDerVerguetung": "GEHALTSSPANNE",
+   "gehaltsspanneVon": 55000.0,
+   "gehaltsspanneBis": 75000.0,
+   "vertragsdauer": "KEINE_ANGABE",
+   "istGeringfuegigeBeschaeftigung": false,
+   "stellenlokationen": [
+    {
+     "adresse": {
+      "plz": "34117",
+      "ort": "Kassel, Hessen",
+      "region": "HESSEN",
+      "land": "DEUTSCHLAND"
+     },
+     "breite": 51.316034465,
+     "laenge": 9.491915593
+    }
+   ],
+   "chiffrenummer": "VA98-35423-KS",
+   "veroeffentlichungszeitraum": {
+    "von": "2026-11-13"
+   },
+   "datumErsteVeroeffentlichung": "2026-11-13",
+   "aenderungsdatum": "2026-11-13T07:46:09.566",
+   "hauptberuf": "Informatiker/in",
+   "firma": "FERCHAU GmbH Niederlassung Kassel",
+   "arbeitgeberKundennummerHash": "MRj4Ik3lKqYH6f1DiAMTpGwCgQJDEcu8AejrZ9I81v4=",
+   "referenznummer": "12265-351370_JB5297513-S",
+   "alleBerufe": [
+    "Informatiker/in"
+   ]
+  },
+  {
+   "stellenangebotsart": "ARBEIT",
+   "stellenangebotsTitel": "Cloud Engineer / DevOps (m/w/d)",
+   "quereinstiegGeeignet": false,
+   "arbeitszeitVollzeit": true,
+   "eintrittszeitraum": {
+    "von": "2026-11-26"
+   },
+   "verguetungsangabe": "JAHRESGEHALT",
+   "artDerVerguetung": "GEHALTSSPANNE",
+   "gehaltsspanneVon": 55000.0,
+   "gehaltsspanneBis": 70000.0,
+   "vertragsdauer": "KEINE_ANGABE",
+   "istGeringfuegigeBeschaeftigung": false,
+   "stellenlokationen": [
+    {
+     "adresse": {
+      "plz": "85055",
+      "ort": "Ingolstadt, Donau",
+      "region": "BAYERN",
+      "land": "DEUTSCHLAND"
+     },
+     "breite": 48.786255944,
+     "laenge": 11.445486221
+    }
+   ],
+   "chiffrenummer": "VA48-13005-A",
+   "veroeffentlichungszeitraum": {
+    "von": "2026-11-26"
+   },
+   "datumErsteVeroeffentlichung": "2026-11-09",
+   "aenderungsdatum": "2026-11-26T16:33:09.212",
+   "hauptberuf": "Cloud-Architect",
+   "alternativBeruf1": "DevOps Engineer",
+   "firma": "FERCHAU GmbH Niederlassung Augsburg",
+   "arbeitgeberKundennummerHash": "L4oXxRWTUuz2EXhZk7NVVtRVcsWmeve2BFUqJjk6waU=",
+   "referenznummer": "12265-486832_JB5293780-S",
+   "alleBerufe": [
+    "DevOps Engineer",
+    "Cloud-Architect"
+   ]
+  }
+ ],
+ "maxErgebnisse": 1085,
+ "page": 1,
+ "size": 2
+}

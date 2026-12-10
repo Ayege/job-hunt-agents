@@ -1,0 +1,104 @@
+{
+ "id": "NjE4Yjk2OWEtZmRiYS0wZWIyLWUwNjMtNjg5M2IyMGE0MzVkIDQy",
+ "reference": "618b969a-fdba-0eb2-e063-6893b20a435d",
+ "documentId": "WERKNL72511899",
+ "connectionPointId": 42,
+ "source": "NL",
+ "creationDate": 1796094839246,
+ "lastModificationDate": null,
+ "preferredLanguage": "nl",
+ "jvProfiles": {
+  "nl": {
+   "languageVersion": "nl",
+   "title": "Kubernetes Engineer",
+   "numberOfPosts": 1,
+   "euresFlag": false,
+   "jobCategoriesCodes": [],
+   "positionOfferingCode": "temporary",
+   "positionScheduleCodes": [
+    "fulltime"
+   ],
+   "employmentPeriod": {
+    "startDate": 1795996800000,
+    "startDateText": null,
+    "endDate": null,
+    "endDateText": null,
+    "periodDescription": ""
+   },
+   "immediateStartIndicator": true,
+   "requiredSkills": [],
+   "workingLanguageCodes": [
+    "nl"
+   ],
+   "description": "Stel je vraag over deze opdracht . . . Je praat met onze AI-assistent.  - Kubernetes Engineer Kubernetes Engineer | - Regio : Den Haag - Werkvorm : Hybride in overleg - Uren per week : 36 uur/week Voor de Rijksdienst voor Identiteitsgegevens zoeken wij een Kubernetes Engineer voor de bouw van een nieuw container platform op basis van OpenShift. Dit platform vormt het fundament voor het nieuwe register voor biometrische gegevens van reisdocumenten, met de hoogste eisen aan beveiliging en encryptie.",
+   "locations": [
+    {
+     "countryCode": "nl",
+     "region": "nl361",
+     "cityName": "'S-GRAVENHAGE",
+     "postalCode": "2596SK",
+     "addressLines": [],
+     "buildingAddress": null
+    }
+   ],
+   "requiredEducationLevelCode": "6",
+   "requiredExperiences": [],
+   "requiredDrivingLicenses": [],
+   "positionLanguages": [],
+   "offeredRemunerationPackage": {
+    "description": "",
+    "remunerationBasisCode": null,
+    "benefitsSummaries": [],
+    "salaries": [
+     {
+      "minimumSalary": null,
+      "maximumSalary": null,
+      "referenceSalary": null,
+      "currencyCode": null,
+      "payingIntervalCode": null,
+      "remunerationTypeCode": "basepay"
+     }
+    ]
+   },
+   "applicationInstructions": [
+    "Online application form,Telephone"
+   ],
+   "personContacts": [
+    {
+     "givenName": "REDACTED",
+     "familyName": "REDACTED",
+     "communications": {
+      "addresses": [
+       {
+        "countryCode": "nl",
+        "region": "nl361",
+        "cityName": "'S-GRAVENHAGE",
+        "postalCode": "2596SK",
+        "addressLines": []
+       }
+      ],
+      "telephoneNumbers": [],
+      "mobileTelephoneNumbers": [],
+      "faxNumbers": [],
+      "telephoneInstantMessages": [],
+      "webInstantMessages": [],
+      "emails": [],
+      "webProfiles": [
+       {
+        "uri": "https://hero.eu/interim-opdrachten/kubernetes-engineer-7552425c"
+       }
+      ]
+     }
+    }
+   ],
+   "lastApplicationDate": 1798588800000,
+   "travelPreference": {
+    "willingToTravelIndicator": null,
+    "travelPercentage": null,
+    "description": "UNKNOWN"
+   }
+  }
+ },
+ "translationType": "FIRST_LANGUAGE",
+ "translation": null
+}

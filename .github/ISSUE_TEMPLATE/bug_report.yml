@@ -1,0 +1,39 @@
+name: Bug report
+description: Something doesn't work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Don't paste your CV, profile, tracker rows or generated documents.** Issues are public.
+        Reproduce with the fictional templates (`jobhunt init`) or redact first.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. jobhunt collect
+        2. jobhunt triage --limit 5
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Error messages or `--log-json` lines, with personal details removed.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Environment
+      placeholder: "job-hunt-agents 1.0.0 · Python 3.12 · macOS · llm.backend: claude-agent-sdk"
+    validations:
+      required: true

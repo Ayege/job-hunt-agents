@@ -1,0 +1,58 @@
+# ---------------------------------------------------------------------------
+# Personal data: never commit. The repo ships fictional templates instead
+# (config/profile.example.yaml, data/cv.example.md, data/labels.example.csv).
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# Profiles (incl. extra ones such as config/profile-berlin.yaml), personal plans and notes
+config/profile*.yaml
+!config/profile.example.yaml
+config/gap_plans.yaml
+config/watchlist.yaml
+
+# Master CV, stories, tracker database, audit log
+data/*
+!data/cv.example.md
+!data/labels.example.csv
+
+# Generated applications, reports and digests
+output/*
+!output/.gitkeep
+
+# Backups and privacy exports (`jobhunt backup --to ...`, `jobhunt privacy export`)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+privacy-export-*.zip
+
+# ---------------------------------------------------------------------------
+# Python, tooling and build artefacts
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+sbom.cdx.json
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local assistant settings
+.claude/settings.local.json

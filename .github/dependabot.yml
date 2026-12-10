@@ -1,0 +1,16 @@
+# Keeps the GitHub Actions and the digest-pinned Docker base image up to date.
+# Python dependencies are hash-pinned in requirements*.lock and refreshed deliberately with pip-compile
+# (see CONTRIBUTING.md).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly

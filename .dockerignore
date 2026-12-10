@@ -1,0 +1,24 @@
+# Never send personal data or local state into an image build.
+.git
+.venv
+.env
+.pytest_cache
+.mypy_cache
+.ruff_cache
+**/__pycache__
+*.egg-info
+output/
+data/
+config/profile*.yaml
+!config/profile.example.yaml
+config/gap_plans.yaml
+config/watchlist.yaml
+*.db
+*.sqlite
+privacy-export-*.zip
+.coverage
+coverage.xml
+.DS_Store
+!data/cv.example.md
+docs/
+tests/

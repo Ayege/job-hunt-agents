@@ -1,0 +1,98 @@
+[project]
+name = "job-hunt-agents"
+version = "1.0.0"
+description = "Agent-neutral, security-first multi-agent job search for visa-sponsored roles"
+license = {text = "Apache-2.0"}
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["ai-agents", "job-search", "visa-sponsorship", "relocation", "cv", "ats", "llm", "claude",
+            "agent-router", "envoy-ai-gateway", "owasp-llm"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "claude-agent-sdk>=0.2.127",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+    "openpyxl>=3.1",
+    "fpdf2>=2.7",
+    "python-docx>=1.1",
+    "pypdf>=4.0",
+    "pydantic>=2.6",
+    "defusedxml>=0.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "coverage[toml]>=7", "mypy>=1.10", "ruff>=0.6",
+       "pip-audit>=2.7", "bandit>=1.7", "types-PyYAML", "pre-commit>=3"]
+observability = ["opentelemetry-api>=1.25", "opentelemetry-sdk>=1.25"]
+
+[project.scripts]
+jobhunt = "jobhunt.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Ayege/job-hunt-agents"
+Documentation = "https://github.com/Ayege/job-hunt-agents#readme"
+Issues = "https://github.com/Ayege/job-hunt-agents/issues"
+Changelog = "https://github.com/Ayege/job-hunt-agents/blob/main/CHANGELOG.md"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.coverage.run]
+source = ["src/jobhunt"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = false
+skip_covered = true
+
+[tool.mypy]
+python_version = "3.10"
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["jobhunt.domain.*", "jobhunt.agents.spec", "jobhunt.agents.toolbox", "jobhunt.agents.runtime"]
+disallow_untyped_defs = true
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+ignore = ["E501", "E741", "S101", "S603", "S607", "B008", "SIM108", "SIM102"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B"]
+
+[tool.pycodestyle]
+max-line-length = 120

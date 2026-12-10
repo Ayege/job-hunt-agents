@@ -1,0 +1,106 @@
+# Example search profile (fictional candidate). Copy it with `jobhunt init`, then make it yours.
+# Your real profile lives in config/profile.yaml, which is git-ignored.
+# Use another file with `jobhunt --profile path/to/profile.yaml <command>` or JOBHUNT_PROFILE.
+
+candidate:
+  name: Alex Rivera
+  cv_file: data/cv.md               # your master CV in Markdown: the only source of facts
+  base: Medellín, Colombia
+  citizenship: Colombia             # agents use this to judge visa needs
+  relocating_with: ""               # private: never put on a CV or letter
+  languages:
+    english: professional working proficiency
+    spanish: native
+    german: beginner (learning)
+
+  # Facts the tailor may use in the header, summary and cover letter. Shown to drafting agents.
+  work_authorization:
+    status: Colombian citizen, not an EU/EEA citizen. Needs an employer-sponsored work permit in the target countries.
+    degree: B.Sc. Systems Engineering, which supports skilled-worker permits such as the EU Blue Card.
+    interviews: Needs a Schengen visa to travel for in-person interviews; remote first rounds preferred.
+    timezone: Medellín (UTC-5), 6 hours behind Central Europe; comfortable working EU-overlap hours.
+    availability: Can start once the work permit is approved.
+  # Correct permit names per target country, so letters never invent one.
+  work_permit_routes:
+    Germany: EU Blue Card
+    Netherlands: Highly Skilled Migrant (kennismigrant) permit or EU Blue Card
+    Ireland: Critical Skills Employment Permit
+    Spain: Highly Qualified Professional visa or EU Blue Card
+    Portugal: EU Blue Card or highly qualified activity visa
+  # Truthful headlines the tailor may choose from (each backed by your CV).
+  headlines:
+    - Site Reliability Engineer
+    - Platform Engineer
+    - Cloud Engineer
+  # Strengths the tailor should use when a posting gives it a reason to.
+  differentiators:
+    - Native Spanish and professional English (useful for Spain and LATAM-facing roles).
+    - Open-source contributor to a Kubernetes operator (platform and SRE roles).
+
+search:
+  keywords:                          # sent to job sources; keep them short
+    - site reliability engineer
+    - platform engineer
+    - cloud engineer
+    - devops engineer
+  target_countries: [Germany, Netherlands, Ireland, Spain, Portugal]
+  companies_file: config/companies.yaml   # employer job boards to watch
+  exclude_countries: [United States, USA]
+  exclude_companies: []              # never show these (matched in company name and job link)
+  exclude_title_words: [intern, working student, werkstudent, junior, sales, staff, principal, director, vp]
+  languages_you_cannot_work_in_yet: [German, Dutch]   # postings written in these are skipped for free
+
+scoring:
+  shortlist_min_score: 70            # fit score (0-100) needed for the shortlist
+  priorities: |
+    1. The employer sponsors a work visa or offers relocation (non-negotiable).
+    2. SRE, platform or cloud infrastructure work.
+    3. English as the working language.
+    4. Senior individual-contributor scope; experience counted from CV dates.
+
+# Every job-hunt parameter (all optional; these are the defaults).
+hunt:
+  cost_mode: balanced                # economy | balanced | quality: models per role + review/polish rounds
+  sources:                           # turn sources on or off
+    arbeitnow: true
+    bundesagentur: true
+    eures: true
+    visajobs: true
+    company_boards: true
+    jobbank: true
+  source_options:
+    arbeitnow_pages: 3
+    bundesagentur_days: 7
+    eures_period: LAST_WEEK          # LAST_DAY | LAST_THREE_DAYS | LAST_WEEK | LAST_MONTH
+    eures_per_keyword: 50
+    jobbank_searches: []             # Job Bank (Canada) search URLs built on jobbank.gc.ca, filters included,
+                                     # e.g. ...jobsearch?fn21=21220&fglo=1 (cybersecurity, international candidates)
+    jobbank_max_pages: 3
+    jobbank_max_details: 40          # full descriptions fetched (5 s crawl delay each)
+  role_keywords: [reliability, sre, platform, cloud, devops, kubernetes, infrastructure]   # what counts as in scope
+  triage:
+    visa_check: after_fit            # after_fit (cheaper: only for jobs worth it) | always
+    visa_check_min_fit: 55
+    description_chars: 8000          # posting text sent to agents
+    concurrency: 8
+  thresholds:
+    near_miss: 60                    # 'worth a look' band starts here
+    gap_min_fit: 45                  # roles counted in gap reports
+  drafting:
+    review_rounds: null              # null = from cost_mode
+    quality_rounds: null
+    quality_target: null
+    include_near_misses: true
+    max_per_run: 10
+    skip_unchanged_evaluations: true # don't pay to re-evaluate unchanged documents
+  documents:
+    file_prefix: ""                  # default: candidate name -> Alex_Rivera_CV_<Company>.pdf
+  gap_plans_file: config/gap_plans.yaml   # optional personal improvement plans (git-ignored)
+
+# Which backend and models run the agents (see docs/agent-router.md).
+llm:
+  backend: claude-agent-sdk          # or openai-compatible (any model via Agent Router)
+  gateway: ""                        # e.g. http://localhost:1975 after `aigw run deploy/agent-router/config.yaml`
+  api_key_env: ""
+  models: {}                         # override the cost preset per role, e.g. {triage: gpt-4.1-mini}
+  prices: {}                         # openai-compatible cost estimates: {model: [usd_per_1M_in, usd_per_1M_out]}

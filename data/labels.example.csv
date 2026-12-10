@@ -1,0 +1,4 @@
+job_id,label
+# one row per job you judged by hand: label = 0-100, or yes/no for "would I apply?"
+abc123def456,yes
+0123456789ab,40

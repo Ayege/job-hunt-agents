@@ -1,0 +1,113 @@
+# Alternative to GitHub Actions: run on your own cluster (kind, k3s, GKE Autopilot...).
+#
+#   docker build -t ghcr.io/<your-github-user>/job-hunt-agents:1.0.0 . && docker push ghcr.io/<your-github-user>/job-hunt-agents:1.0.0
+#   kubectl create namespace job-hunt
+#   kubectl -n job-hunt create secret generic anthropic --from-literal=ANTHROPIC_API_KEY=sk-ant-...
+#   kubectl -n job-hunt create secret generic personal --from-file=cv.md=data/cv.md --from-file=profile.yaml=config/profile.yaml
+#   kubectl apply -f k8s/cronjob.yaml
+#
+# For a real setup, swap the plain Secret for External Secrets Operator pulling from your vault.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: job-hunt-data
+  namespace: job-hunt
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: job-hunt-daily
+  namespace: job-hunt
+spec:
+  schedule: "17 7 * * 1-5"
+  timeZone: "Etc/UTC"   # set your own, e.g. "Europe/Berlin"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 2700
+      template:
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            fsGroup: 10001
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: jobhunt
+              image: ghcr.io/<your-github-user>/job-hunt-agents:1.0.0   # pin by digest in production (@sha256:...)
+              args: ["daily", "--limit", "20"]
+              env:
+                - name: JOBHUNT_MAX_BUDGET_USD
+                  value: "1.50"
+                - name: ANTHROPIC_API_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: anthropic
+                      key: ANTHROPIC_API_KEY
+              resources:
+                requests: {cpu: 100m, memory: 256Mi}
+                limits: {memory: 1Gi}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - {name: data, mountPath: /app/data}
+                - {name: personal, mountPath: /app/data/cv.md, subPath: cv.md, readOnly: true}
+                - {name: personal, mountPath: /app/config/profile.yaml, subPath: profile.yaml, readOnly: true}
+                - {name: data, mountPath: /app/output, subPath: output}
+                - {name: tmp, mountPath: /tmp}
+          volumes:
+            - name: data
+              persistentVolumeClaim:
+                claimName: job-hunt-data
+            # Personal data as a Secret (not a ConfigMap):
+            #   kubectl -n job-hunt create secret generic personal \
+            #     --from-file=cv.md=data/cv.md --from-file=profile.yaml=config/profile.yaml
+            - name: personal
+              secret:
+                secretName: personal
+                defaultMode: 0400
+            - name: tmp
+              emptyDir: {}
+---
+# Egress only to DNS and public HTTPS (job APIs, model providers). Private, link-local
+# (cloud metadata) and carrier-NAT ranges are blocked so a crafted job link cannot reach
+# in-cluster or VPC services. If Agent Router runs inside the cluster, add a separate
+# rule allowing its Service (namespaceSelector/podSelector) on its port.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: job-hunt-egress
+  namespace: job-hunt
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+  ingress: []
+  egress:
+    - ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.0.0.0/8
+              - 172.16.0.0/12
+              - 192.168.0.0/16
+              - 169.254.0.0/16
+              - 100.64.0.0/10
+      ports:
+        - {protocol: TCP, port: 443}

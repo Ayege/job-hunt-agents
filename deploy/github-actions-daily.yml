@@ -1,0 +1,75 @@
+# Runs the pipeline every weekday morning and posts the digest
+# on the run's summary page. KEEP THIS REPO PRIVATE: it holds your CV.
+#
+# Setup: Settings > Secrets and variables > Actions > New secret: ANTHROPIC_API_KEY
+name: daily-job-hunt
+
+on:
+  schedule:
+    - cron: "17 11 * * 1-5"   # 11:17 UTC on weekdays: change to your morning
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Max jobs to triage"
+        default: "20"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: job-hunt
+  cancel-in-progress: false
+
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.lock && pip install . --no-deps
+
+      # The tracker database survives between runs in the Actions cache.
+      # Each run saves a new entry; restore-keys picks up the latest one.
+      - name: Restore tracker
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4.3.0
+        with:
+          path: data/jobs.db
+          key: jobs-db-${{ github.run_id }}
+          restore-keys: jobs-db-
+
+      # The input reaches the shell as an environment variable, never spliced into the script
+      # (a `${{ }}` expression inside `run:` is a script-injection point), and must be a number.
+      - name: Collect, triage, report
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          JOBHUNT_MAX_BUDGET_USD: "1.50"
+          LIMIT: ${{ github.event.inputs.limit || '20' }}
+        run: |
+          case "$LIMIT" in ''|*[!0-9]*) echo "limit must be a whole number, got: $LIMIT" >&2; exit 1 ;; esac
+          jobhunt daily --limit "$LIMIT"
+
+      - name: Save tracker
+        if: always()
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830  # v4.3.0
+        with:
+          path: data/jobs.db
+          key: jobs-db-${{ github.run_id }}
+
+      - name: Publish digest
+        if: always()
+        run: cat output/digest.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: always()
+        with:
+          name: digest-${{ github.run_id }}
+          path: output/digest.md
+          retention-days: 30

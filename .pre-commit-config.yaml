@@ -1,0 +1,33 @@
+# pre-commit install   (runs these on every commit)
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        args: [--fix]
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: check-yaml
+        args: [--allow-multiple-documents]
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-added-large-files
+      - id: detect-private-key
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.4
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy
+        entry: python -m mypy src/jobhunt
+        language: system
+        pass_filenames: false
+        types: [python]
+      - id: no-personal-data
+        name: no personal data in tracked files
+        entry: python -m pytest -q tests/test_offline.py -k no_personal_details
+        language: system
+        pass_filenames: false
